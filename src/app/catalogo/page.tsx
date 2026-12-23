@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { asc, eq, getTableColumns, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { giacenze, prodotti } from "@/db/schema";
+import { richiediAccesso } from "@/lib/accesso";
 
 export const metadata: Metadata = {
   title: "Catalogo | GameStock",
@@ -19,13 +18,7 @@ const euro = new Intl.NumberFormat("it-IT", {
 export default function PaginaCatalogo() {
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">
-      <Link
-        href="/"
-        className="text-sm text-zinc-600 hover:underline dark:text-zinc-400"
-      >
-        ← GameStock
-      </Link>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight">Catalogo</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Catalogo</h1>
       <p className="mt-1 text-zinc-600 dark:text-zinc-400">
         Prezzi e pezzi disponibili in tutti i negozi.
       </p>
@@ -36,9 +29,9 @@ export default function PaginaCatalogo() {
   );
 }
 
-// Le disponibilità cambiano spesso: si leggono dal database a ogni visita.
+// Solo per chi ha fatto l'accesso. Le disponibilità cambiano spesso: si leggono dal database a ogni visita.
 async function leggiProdotti() {
-  await connection();
+  await richiediAccesso();
   return db
     .select({
       ...getTableColumns(prodotti),

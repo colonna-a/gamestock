@@ -6,11 +6,11 @@ Gestionale per una catena di negozi di videogiochi: catalogo, magazzino e ritiro
 
 ## Stack attuale
 
-Next.js (App Router), React, TypeScript, Tailwind CSS, ESLint, Drizzle ORM, Postgres (Neon).
+Next.js (App Router), React, TypeScript, Tailwind CSS, ESLint, Drizzle ORM, Postgres (Neon), Better Auth.
 
 ## Prima versione (in programma)
 
-- [ ] Accesso con tre ruoli: commesso, responsabile, amministratore
+- [x] Accesso con tre ruoli: commesso, responsabile, amministratore
 - [ ] Dashboard
 - [ ] Catalogo con modifica dei prezzi
 - [ ] Magazzino con storico dei movimenti
@@ -36,6 +36,17 @@ Poi apri http://localhost:3000.
 
 Le tabelle sono descritte in `src/db/schema.ts`. Dopo ogni modifica esegui `npm run db:generate` e poi `npm run db:migrate`.
 
+## Accesso
+
+Ogni utente ha un ruolo: commesso, responsabile o amministratore. Il catalogo richiede l'accesso, la pagina `/utenti` è riservata all'amministratore. La registrazione pubblica è disattivata.
+
+1. Aggiungi a `.env.local`:
+   - `BETTER_AUTH_SECRET`: testo casuale di almeno 32 caratteri. Va impostato anche su Vercel.
+   - `PASSWORD_COMMESSO`, `PASSWORD_RESPONSABILE`, `PASSWORD_AMMINISTRATORE`: password degli utenti di prova, almeno 12 caratteri. Servono solo al comando seguente.
+2. Crea gli utenti di prova con `npm run db:seed:utenti`.
+
+Gli utenti sono `commesso@gamestock.example`, `responsabile@gamestock.example` e `amministratore@gamestock.example`.
+
 ## Comandi
 
 | Comando | Cosa fa |
@@ -47,4 +58,5 @@ Le tabelle sono descritte in `src/db/schema.ts`. Dopo ogni modifica esegui `npm 
 | `npm run db:generate` | Genera la migrazione SQL dallo schema |
 | `npm run db:migrate` | Applica le migrazioni al database |
 | `npm run db:seed` | Inserisce negozi, giochi e movimenti di esempio |
+| `npm run db:seed:utenti` | Crea un utente di prova per ogni ruolo |
 | `npm run db:studio` | Apre un'interfaccia per vedere i dati |
