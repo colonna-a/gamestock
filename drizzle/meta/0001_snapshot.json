@@ -1,0 +1,320 @@
+{
+  "id": "13a71183-76c2-47df-8afd-1fc078c10711",
+  "prevId": "08f59d77-4a0c-4f36-94a0-540468869730",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.giacenze": {
+      "name": "giacenze",
+      "schema": "",
+      "columns": {
+        "negozio_id": {
+          "name": "negozio_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prodotto_id": {
+          "name": "prodotto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quantita": {
+          "name": "quantita",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "giacenze_negozio_id_negozi_id_fk": {
+          "name": "giacenze_negozio_id_negozi_id_fk",
+          "tableFrom": "giacenze",
+          "tableTo": "negozi",
+          "columnsFrom": [
+            "negozio_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "giacenze_prodotto_id_prodotti_id_fk": {
+          "name": "giacenze_prodotto_id_prodotti_id_fk",
+          "tableFrom": "giacenze",
+          "tableTo": "prodotti",
+          "columnsFrom": [
+            "prodotto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "giacenze_negozio_id_prodotto_id_pk": {
+          "name": "giacenze_negozio_id_prodotto_id_pk",
+          "columns": [
+            "negozio_id",
+            "prodotto_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "quantita_non_negativa": {
+          "name": "quantita_non_negativa",
+          "value": "\"giacenze\".\"quantita\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.movimenti": {
+      "name": "movimenti",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "movimenti_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "negozio_id": {
+          "name": "negozio_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prodotto_id": {
+          "name": "prodotto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo": {
+          "name": "tipo",
+          "type": "tipo_movimento",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "variazione": {
+          "name": "variazione",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creato_il": {
+          "name": "creato_il",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "movimenti_negozio_id_negozi_id_fk": {
+          "name": "movimenti_negozio_id_negozi_id_fk",
+          "tableFrom": "movimenti",
+          "tableTo": "negozi",
+          "columnsFrom": [
+            "negozio_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "movimenti_prodotto_id_prodotti_id_fk": {
+          "name": "movimenti_prodotto_id_prodotti_id_fk",
+          "tableFrom": "movimenti",
+          "tableTo": "prodotti",
+          "columnsFrom": [
+            "prodotto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.negozi": {
+      "name": "negozi",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "negozi_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "citta": {
+          "name": "citta",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.prodotti": {
+      "name": "prodotti",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "prodotti_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "2147483647",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "titolo": {
+          "name": "titolo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "piattaforma": {
+          "name": "piattaforma",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "genere": {
+          "name": "genere",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descrizione": {
+          "name": "descrizione",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "copertina": {
+          "name": "copertina",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "condizione": {
+          "name": "condizione",
+          "type": "condizione",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'nuovo'"
+        },
+        "prezzo_centesimi": {
+          "name": "prezzo_centesimi",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "prezzo_non_negativo": {
+          "name": "prezzo_non_negativo",
+          "value": "\"prodotti\".\"prezzo_centesimi\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.condizione": {
+      "name": "condizione",
+      "schema": "public",
+      "values": [
+        "nuovo",
+        "usato"
+      ]
+    },
+    "public.tipo_movimento": {
+      "name": "tipo_movimento",
+      "schema": "public",
+      "values": [
+        "carico",
+        "vendita",
+        "ritiro_usato",
+        "rettifica"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

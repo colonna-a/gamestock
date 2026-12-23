@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="COD OF WAR">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#1d3b4a"/><stop offset="1" stop-color="#86b6c4"/></linearGradient></defs>
+<g font-family="'Arial Black', Arial, Helvetica, sans-serif" font-weight="900" text-anchor="middle">
+<rect width="600" height="800" fill="url(#s)"/>
+<g transform="translate(300 510)"><g transform="rotate(-28)"><rect x="-12" y="-150" width="24" height="370" rx="8" fill="#6b3d22" /><path d="M12-150C70-190 130-160 140-90C130-40 80-30 12-60Z" fill="#d5dde3" /><path d="M118-154C160-120 156-60 112-42Q150-90 118-154Z" fill="#8fd8f2" /></g><path d="M-170 30C-110-90 60-100 150 10C60 120-110 130-170 30Z" fill="#c9b48a" /><path d="M-150 60C-80 120 60 110 150 10C60 60-60 80-150 60Z" fill="#efe3c4" /><path d="M130 10L225-60Q200 10 225 90Z" fill="#a88f60" /><path d="M-50-54Q10-130 70-50Z" fill="#a88f60" /><path d="M-120-30C-60-70-40-70-20-66C-60-20-60 40-20 98L-60 98C-90 50-100 10-120-30Z" fill="#c62838" /><path d="M-150 2L-100 14" fill="none" stroke="#1d1b2e" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-118" cy="26" r="15" fill="#fff" /><circle cx="-120" cy="27" r="7" fill="#1d1b2e" /><path d="M-165 54Q-140 46-122 62" fill="none" stroke="#1d1b2e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M-150 64L-140 118L-112 76Z" fill="#5b3420" /></g>
+<rect width="600" height="60" fill="#20408f"/><text x="300" y="40" font-size="26" fill="#fff">PlayStation 5</text>
+<text x="300" y="150" font-size="72" textLength="520" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#00000066" stroke-width="8" paint-order="stroke">COD OF WAR</text>
+<rect y="736" width="600" height="64" fill="#000000b3"/><text x="300" y="777" font-size="27" fill="#fff">Il Merluzzo di Sparta</text>
+</g></svg>
