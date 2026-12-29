@@ -42,7 +42,7 @@ Ogni utente ha un ruolo: commesso, responsabile o amministratore. Il catalogo ri
 
 1. Aggiungi a `.env.local`:
    - `BETTER_AUTH_SECRET`: testo casuale di almeno 32 caratteri. Va impostato anche su Vercel.
-   - `PASSWORD_COMMESSO`, `PASSWORD_RESPONSABILE`, `PASSWORD_AMMINISTRATORE`: password degli utenti di prova, almeno 12 caratteri. Servono solo al comando seguente.
+   - `PASSWORD_COMMESSO`, `PASSWORD_RESPONSABILE`, `PASSWORD_AMMINISTRATORE`: password degli utenti di prova, almeno 12 caratteri. Servono al comando seguente; le prime due compaiono anche in chiaro nella pagina di accesso, sotto "Credenziali di prova". Per mostrarle online vanno impostate su Vercel; quella dell'amministratore non va mai mostrata.
 2. Crea gli utenti di prova con `npm run db:seed:utenti`.
 
 Gli utenti sono `commesso@gamestock.example`, `responsabile@gamestock.example` e `amministratore@gamestock.example`.
