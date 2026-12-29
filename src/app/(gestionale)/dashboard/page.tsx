@@ -15,7 +15,7 @@ export default function PaginaDashboard() {
       <h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
       <p className="mt-1 text-zinc-600 dark:text-zinc-300">
         Vendite delle ultime {SETTIMANE} settimane, compresa quella in corso, e
-        magazzino di oggi. Gli incassi sono stimati ai prezzi attuali.
+        magazzino di oggi.
       </p>
       <Suspense fallback={<p className="mt-8">Carico le statistiche…</p>}>
         <Statistiche />
@@ -31,7 +31,7 @@ async function Statistiche() {
     <>
       <dl className="mt-8 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-4">
         <Numero
-          titolo="Incasso stimato"
+          titolo="Incasso"
           valore={euro(s.incasso)}
           nota={`In media ${euro(s.incasso / SETTIMANE)} a settimana`}
         />

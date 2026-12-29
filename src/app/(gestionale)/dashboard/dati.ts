@@ -6,13 +6,12 @@ import { richiediAccesso } from "@/lib/accesso";
 
 export const SETTIMANE = 8;
 
-// Le vendite sono variazioni negative. I movimenti non salvano il prezzo pagato:
-// l'incasso è una stima ai prezzi di oggi.
+// Le vendite sono variazioni negative e ognuna ricorda il prezzo a cui è avvenuta.
 const pezzi = sql<number>`coalesce(sum(-${movimenti.variazione}), 0)::int`;
-const incasso = sql<number>`coalesce(sum(-${movimenti.variazione} * ${prodotti.prezzoCentesimi}), 0)::float8 / 100`;
+const incasso = sql<number>`coalesce(sum(-${movimenti.variazione} * ${movimenti.prezzoCentesimi}), 0)::float8 / 100`;
 
 const incassoPer = (condizione: "nuovo" | "usato") =>
-  sql<number>`coalesce(sum(-${movimenti.variazione} * ${prodotti.prezzoCentesimi}) filter (where ${prodotti.condizione} = ${condizione}), 0)::float8 / 100`;
+  sql<number>`coalesce(sum(-${movimenti.variazione} * ${movimenti.prezzoCentesimi}) filter (where ${prodotti.condizione} = ${condizione}), 0)::float8 / 100`;
 
 // Le settimane iniziano di lunedì, ora italiana.
 const settimana = sql<string>`to_char(date_trunc('week', ${movimenti.creatoIl} at time zone 'Europe/Rome'), 'YYYY-MM-DD')`;

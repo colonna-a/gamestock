@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
-import { asc, eq, getTableColumns, sql } from "drizzle-orm";
+import { asc, desc, eq, getTableColumns, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { giacenze, prodotti } from "@/db/schema";
+import { giacenze, prodotti, utenti, variazioniPrezzo } from "@/db/schema";
 import { richiediAccesso } from "@/lib/accesso";
+import { prezzo } from "@/lib/formati";
+import { ModificaPrezzo, type Variazione } from "./modifica-prezzo";
 
 export const metadata: Metadata = {
   title: "Catalogo | GameStock",
 };
-
-const euro = new Intl.NumberFormat("it-IT", {
-  style: "currency",
-  currency: "EUR",
-});
 
 export default function PaginaCatalogo() {
   return (
@@ -43,12 +40,39 @@ async function leggiProdotti() {
     .orderBy(asc(prodotti.titolo), asc(prodotti.condizione));
 }
 
+// Vuoto per i commessi, che non possono cambiare i prezzi.
+async function leggiStorico() {
+  const storico = new Map<number, Variazione[]>();
+  const righe = await db
+    .select({
+      id: variazioniPrezzo.id,
+      prodottoId: variazioniPrezzo.prodottoId,
+      precedente: variazioniPrezzo.precedenteCentesimi,
+      nuovo: variazioniPrezzo.nuovoCentesimi,
+      autore: utenti.name,
+      creatoIl: variazioniPrezzo.creatoIl,
+    })
+    .from(variazioniPrezzo)
+    .leftJoin(utenti, eq(utenti.id, variazioniPrezzo.utenteId))
+    .orderBy(desc(variazioniPrezzo.creatoIl));
+  for (const { prodottoId, ...v } of righe) {
+    storico.set(prodottoId, [...(storico.get(prodottoId) ?? []), v]);
+  }
+  return storico;
+}
+
+type Storico = Awaited<ReturnType<typeof leggiStorico>>;
 type Prodotto = Awaited<ReturnType<typeof leggiProdotti>>[number];
 
 async function ElencoGiochi() {
+  const { ruolo } = await richiediAccesso();
+  const [prodottiLetti, storico] = await Promise.all([
+    leggiProdotti(),
+    ruolo === "commesso" ? null : leggiStorico(),
+  ]);
   // Nuovo e usato dello stesso gioco finiscono nella stessa scheda.
   const giochi = new Map<string, Prodotto[]>();
-  for (const prodotto of await leggiProdotti()) {
+  for (const prodotto of prodottiLetti) {
     const chiave = `${prodotto.titolo}|${prodotto.piattaforma}`;
     giochi.set(chiave, [...(giochi.get(chiave) ?? []), prodotto]);
   }
@@ -60,13 +84,15 @@ async function ElencoGiochi() {
   return (
     <ul className="mt-8 grid grid-cols-1 gap-6 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {[...giochi].map(([chiave, versioni]) => (
-        <SchedaGioco key={chiave} versioni={versioni} />
+        <SchedaGioco key={chiave} versioni={versioni} storico={storico} />
       ))}
     </ul>
   );
 }
 
-function SchedaGioco({ versioni }: { versioni: Prodotto[] }) {
+// Senza storico i prezzi si vedono soltanto.
+function SchedaGioco(props: { versioni: Prodotto[]; storico: Storico | null }) {
+  const { versioni, storico } = props;
   const gioco = versioni[0];
 
   return (
@@ -93,8 +119,19 @@ function SchedaGioco({ versioni }: { versioni: Prodotto[] }) {
             <li key={v.id} className="flex items-baseline gap-2 py-2">
               <span className="capitalize">{v.condizione}</span>
               <span className="font-semibold tabular-nums">
-                {euro.format(v.prezzoCentesimi / 100)}
+                {prezzo(v.prezzoCentesimi)}
               </span>
+              {storico && (
+                <ModificaPrezzo
+                  prodotto={{
+                    id: v.id,
+                    titolo: v.titolo,
+                    condizione: v.condizione,
+                    prezzoCentesimi: v.prezzoCentesimi,
+                  }}
+                  storico={storico.get(v.id) ?? []}
+                />
+              )}
               <span
                 className={`ml-auto ${v.disponibili > 0 ? "text-green-700 dark:text-green-400" : "text-red-700 dark:text-red-400"}`}
               >

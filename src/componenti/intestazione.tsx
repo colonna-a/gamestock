@@ -28,6 +28,15 @@ async function MenuUtente() {
       <Link href="/catalogo" className="hover:underline">
         Catalogo
       </Link>
+      <Link href="/magazzino" className="hover:underline">
+        Magazzino
+      </Link>
+      <Link href="/movimenti" className="hover:underline">
+        Movimenti
+      </Link>
+      <Link href="/ritiri" className="hover:underline">
+        Ritiri
+      </Link>
       {utente.ruolo !== "commesso" && (
         <Link href="/dashboard" className="hover:underline">
           Dashboard
