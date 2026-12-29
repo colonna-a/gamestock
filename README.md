@@ -38,7 +38,7 @@ Le tabelle sono descritte in `src/db/schema.ts`. Dopo ogni modifica esegui `npm 
 
 ## Accesso
 
-Ogni utente ha un ruolo: commesso, responsabile o amministratore. Il catalogo richiede l'accesso, la pagina `/utenti` è riservata all'amministratore. La registrazione pubblica è disattivata.
+Ogni utente ha un ruolo: commesso, responsabile o amministratore. Il catalogo richiede l'accesso, la pagina `/dashboard` a responsabile e amministratore, la pagina `/utenti` è riservata all'amministratore. La registrazione pubblica è disattivata.
 
 1. Aggiungi a `.env.local`:
    - `BETTER_AUTH_SECRET`: testo casuale di almeno 32 caratteri. Va impostato anche su Vercel.

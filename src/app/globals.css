@@ -4,12 +4,21 @@
   --background: #ffffff;
   --foreground: #171717;
   --rilievo: #ffffff;
+  --grafico-nuovo: #6a4ce2;
+  --grafico-usato: #f2a600;
+  --piattaforma-switch: #ec4647;
+  --piattaforma-playstation: #257de0;
+  --piattaforma-xbox: #008a17;
+  --piattaforma-pc: #6a4ce2;
+  --griglia: #e4e4e7;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-rilievo: var(--rilievo);
+  --color-griglia: var(--griglia);
+  --color-grafico-nuovo: var(--grafico-nuovo);
   --color-accento: #facc15;
   --color-inchiostro: #1d1b2e;
   --font-sans: var(--font-geist-sans);
@@ -21,6 +30,13 @@
     --background: #1d1b2e;
     --foreground: #f1f0f7;
     --rilievo: #2a2840;
+    --grafico-nuovo: #9887ef;
+    --grafico-usato: #d28e05;
+    --piattaforma-switch: #eb6263;
+    --piattaforma-playstation: #338ced;
+    --piattaforma-xbox: #0aac23;
+    --piattaforma-pc: #9887ef;
+    --griglia: #45425f;
   }
 }
 
@@ -44,5 +60,21 @@ body {
 @keyframes sistema-copertine {
   from {
     transform: translateY(var(--partenza));
+  }
+}
+
+/* I grafici della dashboard si scoprono da sinistra a destra, una volta sola. */
+@media (prefers-reduced-motion: no-preference) {
+  .grafico {
+    animation: scopri-grafico 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes scopri-grafico {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
