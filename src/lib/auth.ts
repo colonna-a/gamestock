@@ -46,6 +46,18 @@ export const auth = betterAuth({
   },
   // Dopo 12 ore bisogna accedere di nuovo.
   session: { expiresIn: 60 * 60 * 12, disableSessionRefresh: true },
+  // Gli utenti di prova sono condivisi: nessuno deve poter cambiare password o
+  // nome, né vedere e chiudere le sessioni degli altri visitatori.
+  disabledPaths: [
+    "/change-password",
+    "/change-email",
+    "/update-user",
+    "/delete-user",
+    "/list-sessions",
+    "/revoke-session",
+    "/revoke-sessions",
+    "/revoke-other-sessions",
+  ],
   rateLimit: { storage: "database" },
   advanced: { useSecureCookies: suVercel },
 });

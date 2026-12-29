@@ -1,21 +1,6 @@
-import "server-only";
+import type { Credenziale } from "./credenziali";
 
-// Chiunque apra la pagina di accesso vede queste password: solo utenti di prova,
-// mai l'amministratore. Senza le variabili d'ambiente il riquadro non compare.
-export function CredenzialiProva() {
-  const credenziali = [
-    {
-      ruolo: "Commesso",
-      email: "commesso@gamestock.example",
-      password: process.env.PASSWORD_COMMESSO,
-    },
-    {
-      ruolo: "Responsabile",
-      email: "responsabile@gamestock.example",
-      password: process.env.PASSWORD_RESPONSABILE,
-    },
-  ].filter((c) => c.password);
-
+export function CredenzialiProva({ credenziali }: { credenziali: Credenziale[] }) {
   if (credenziali.length === 0) return null;
 
   return (

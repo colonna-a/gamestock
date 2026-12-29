@@ -1,25 +1,25 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { stileCampo, stileSecondario } from "@/componenti/stili";
 import { authClient } from "@/lib/auth-client";
+import type { Credenziale } from "./credenziali";
 
-const stileCampo =
-  "mt-1.5 w-full rounded-lg border border-zinc-500 bg-rilievo px-3 py-2.5 text-base font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-foreground";
 
-export function ModuloAccesso() {
+export function ModuloAccesso({ credenziali }: { credenziali: Credenziale[] }) {
   const [errore, setErrore] = useState("");
   const [attesa, setAttesa] = useState(false);
 
-  async function accedi(evento: FormEvent<HTMLFormElement>) {
+  function invia(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
     const dati = new FormData(evento.currentTarget);
+    return accedi(String(dati.get("email")), String(dati.get("password")));
+  }
+
+  async function accedi(email: string, password: string) {
     setErrore("");
     setAttesa(true);
-
-    const { error } = await authClient.signIn.email({
-      email: String(dati.get("email")),
-      password: String(dati.get("password")),
-    });
+    const { error } = await authClient.signIn.email({ email, password });
 
     if (error) {
       setAttesa(false);
@@ -39,7 +39,7 @@ export function ModuloAccesso() {
 
   // method="post": anche senza JavaScript la password non finisce nell'indirizzo.
   return (
-    <form method="post" onSubmit={accedi} className="mt-6 flex flex-col gap-4">
+    <form method="post" onSubmit={invia} className="mt-6 flex flex-col gap-4">
       <label className="text-sm font-medium">
         Email
         <input
@@ -70,6 +70,24 @@ export function ModuloAccesso() {
       >
         {attesa ? "Accesso in corso…" : "Accedi"}
       </button>
+      {credenziali.length > 0 && (
+        <div className="mt-2 border-t border-griglia pt-5">
+          <p className="text-sm font-medium">Vuoi solo provarlo? Entra subito come</p>
+          <div className="mt-2 flex gap-3">
+            {credenziali.map(({ ruolo, email, password }) => (
+              <button
+                key={ruolo}
+                type="button"
+                disabled={attesa}
+                onClick={() => accedi(email, password)}
+                className={`${stileSecondario} flex-1 px-3!`}
+              >
+                {ruolo}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </form>
   );
 }
