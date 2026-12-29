@@ -21,6 +21,24 @@ export const tipoMovimento = pgEnum("tipo_movimento", [
   "rettifica",
 ]);
 
+export const motivoRettifica = pgEnum("motivo_rettifica", [
+  "inventario",
+  "danneggiato",
+  "smarrito",
+]);
+
+export const statoGioco = pgEnum("stato_gioco", [
+  "come_nuovo",
+  "buono",
+  "rovinato",
+]);
+
+export const statoRitiro = pgEnum("stato_ritiro", [
+  "in_attesa",
+  "completato",
+  "rifiutato",
+]);
+
 export const negozi = pgTable("negozi", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   nome: text("nome").notNull(),
@@ -64,20 +82,87 @@ export const giacenze = pgTable(
 );
 
 // Storico: ogni riga è una variazione, positiva in entrata e negativa in uscita.
-export const movimenti = pgTable("movimenti", {
-  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
-  negozioId: integer("negozio_id")
-    .notNull()
-    .references(() => negozi.id),
-  prodottoId: integer("prodotto_id")
-    .notNull()
-    .references(() => prodotti.id),
-  tipo: tipoMovimento("tipo").notNull(),
-  variazione: integer("variazione").notNull(),
-  creatoIl: timestamp("creato_il", { withTimezone: true })
-    .notNull()
-    .defaultNow(),
-});
+export const movimenti = pgTable(
+  "movimenti",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    negozioId: integer("negozio_id")
+      .notNull()
+      .references(() => negozi.id),
+    prodottoId: integer("prodotto_id")
+      .notNull()
+      .references(() => prodotti.id),
+    tipo: tipoMovimento("tipo").notNull(),
+    variazione: integer("variazione").notNull(),
+    // Prezzo di un pezzo in quel momento: incassato se vendita, pagato se ritiro.
+    prezzoCentesimi: integer("prezzo_centesimi"),
+    motivo: motivoRettifica("motivo"),
+    utenteId: text("utente_id").references(() => utenti.id, {
+      onDelete: "set null",
+    }),
+    creatoIl: timestamp("creato_il", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("movimenti_creato_idx").on(t.creatoIl),
+    check(
+      "vendita_con_prezzo",
+      sql`${t.tipo} <> 'vendita' or (${t.variazione} < 0 and ${t.prezzoCentesimi} is not null)`,
+    ),
+  ],
+);
+
+// Usato proposto da un cliente. Entra in magazzino solo quando è completato.
+export const ritiri = pgTable(
+  "ritiri",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    negozioId: integer("negozio_id")
+      .notNull()
+      .references(() => negozi.id),
+    prodottoId: integer("prodotto_id")
+      .notNull()
+      .references(() => prodotti.id),
+    statoGioco: statoGioco("stato_gioco").notNull(),
+    completo: boolean("completo").notNull(),
+    valutazioneCentesimi: integer("valutazione_centesimi").notNull(),
+    stato: statoRitiro("stato").notNull(),
+    creatoDa: text("creato_da").references(() => utenti.id, {
+      onDelete: "set null",
+    }),
+    creatoIl: timestamp("creato_il", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    decisoDa: text("deciso_da").references(() => utenti.id, {
+      onDelete: "set null",
+    }),
+    decisoIl: timestamp("deciso_il", { withTimezone: true }),
+  },
+  (t) => [
+    index("ritiri_stato_idx").on(t.stato),
+    check("valutazione_positiva", sql`${t.valutazioneCentesimi} > 0`),
+  ],
+);
+
+export const variazioniPrezzo = pgTable(
+  "variazioni_prezzo",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    prodottoId: integer("prodotto_id")
+      .notNull()
+      .references(() => prodotti.id),
+    precedenteCentesimi: integer("precedente_centesimi").notNull(),
+    nuovoCentesimi: integer("nuovo_centesimi").notNull(),
+    utenteId: text("utente_id").references(() => utenti.id, {
+      onDelete: "set null",
+    }),
+    creatoIl: timestamp("creato_il", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("variazioni_prezzo_prodotto_idx").on(t.prodottoId)],
+);
 
 export const ruoli = ["commesso", "responsabile", "amministratore"] as const;
 export type Ruolo = (typeof ruoli)[number];
