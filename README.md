@@ -94,7 +94,7 @@ Sviluppato con Node.js 26.
 3. Crea il file `.env.local`, escluso da git:
    - `DATABASE_URL`: la stringa di connessione al database di sviluppo.
    - `BETTER_AUTH_SECRET`: testo casuale di almeno 32 caratteri.
-   - `PASSWORD_COMMESSO`, `PASSWORD_RESPONSABILE`, `PASSWORD_AMMINISTRATORE`: password degli utenti di prova, almeno 12 caratteri. Le prime due compaiono in chiaro nella pagina di accesso; quella dell'amministratore non va mai mostrata.
+   - `PASSWORD_COMMESSO`, `PASSWORD_RESPONSABILE`, `PASSWORD_AMMINISTRATORE`: password degli utenti di prova, almeno 12 caratteri. Le prime due servono ai pulsanti di accesso rapido e si possono leggere nel codice della pagina; quella dell'amministratore non va mai mostrata.
 4. Prepara il database, in quest'ordine: `npm run db:migrate`, `npm run db:seed:utenti`, `npm run db:seed`.
 5. Avvia con `npm run dev` e apri http://localhost:3000.
 

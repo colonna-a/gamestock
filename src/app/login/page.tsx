@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { utenteCorrente } from "@/lib/accesso";
 import { leggiCredenziali } from "./credenziali";
-import { CredenzialiProva } from "./credenziali-prova";
 import { ModuloAccesso } from "./modulo-accesso";
 import { PareteCopertine } from "./parete-copertine";
 
@@ -23,7 +22,6 @@ export default function PaginaAccesso() {
           dell’usato.
         </p>
         <ModuloAccesso credenziali={credenziali} />
-        <CredenzialiProva credenziali={credenziali} />
       </div>
       <Suspense>
         <SaltaSeGiaDentro />

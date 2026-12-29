@@ -1,6 +1,7 @@
 import "server-only";
 
-// Chiunque apra la pagina di accesso vede queste password: solo utenti di prova,
+// Servono ai pulsanti di accesso rapido e finiscono nel codice della pagina, dove
+// chiunque può leggerle: solo utenti di prova,
 // mai l'amministratore. Senza le variabili d'ambiente l'elenco è vuoto.
 export const leggiCredenziali = () =>
   [
