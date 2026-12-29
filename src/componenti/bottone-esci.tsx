@@ -12,7 +12,7 @@ export function BottoneEsci() {
     if (error) return setStato("errore");
     // Ricarica completa, per non lasciare in memoria pagine riservate.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign("/accedi");
+    window.location.assign("/login");
   }
 
   return (

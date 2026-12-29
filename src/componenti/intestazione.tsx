@@ -21,13 +21,7 @@ export function Intestazione() {
 async function MenuUtente() {
   const utente = await utenteCorrente();
 
-  if (!utente) {
-    return (
-      <Link href="/accedi" className="ml-auto hover:underline">
-        Accedi
-      </Link>
-    );
-  }
+  if (!utente) return null;
 
   return (
     <>

@@ -29,7 +29,7 @@ export function CredenzialiProva() {
         </span>
         Credenziali di prova
       </summary>
-      <div className="absolute inset-x-0 top-full z-10 mt-2 flex flex-col gap-4 rounded-md border border-zinc-300 bg-background p-4 shadow-lg dark:border-zinc-700">
+      <div className="absolute inset-x-0 top-full z-10 mt-2 flex flex-col gap-4 rounded-lg border border-zinc-300 bg-rilievo p-4 shadow-lg dark:border-zinc-600">
         {credenziali.map(({ ruolo, email, password }) => (
           <div key={ruolo}>
             <p className="font-medium">{ruolo}</p>

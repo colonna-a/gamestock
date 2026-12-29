@@ -17,7 +17,7 @@ export const utenteCorrente = cache(async () => {
 // Senza ruoli indicati basta aver fatto l'accesso.
 export async function richiediAccesso(...ammessi: Ruolo[]) {
   const utente = await utenteCorrente();
-  if (!utente) redirect("/accedi");
+  if (!utente) redirect("/login");
   if (ammessi.length > 0 && !ammessi.includes(utente.ruolo)) {
     redirect("/catalogo");
   }

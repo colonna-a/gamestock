@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { authClient } from "@/lib/auth-client";
 
 const stileCampo =
-  "mt-1 w-full rounded-md border border-zinc-400 bg-transparent px-3 py-2 dark:border-zinc-600";
+  "mt-1.5 w-full rounded-lg border border-zinc-500 bg-rilievo px-3 py-2.5 text-base font-normal outline-offset-2 focus-visible:outline-2 focus-visible:outline-foreground";
 
 export function ModuloAccesso() {
   const [errore, setErrore] = useState("");
@@ -66,7 +66,7 @@ export function ModuloAccesso() {
       <button
         type="submit"
         disabled={attesa}
-        className="cursor-pointer rounded-md bg-foreground px-5 py-2.5 font-medium text-background hover:opacity-90 disabled:opacity-60"
+        className="cursor-pointer rounded-lg bg-accento px-5 py-3 font-semibold text-inchiostro outline-offset-2 hover:brightness-95 focus-visible:outline-2 focus-visible:outline-foreground disabled:opacity-60"
       >
         {attesa ? "Accesso in corso…" : "Accedi"}
       </button>
